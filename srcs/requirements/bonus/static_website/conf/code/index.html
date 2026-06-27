@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Portfolio</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+	rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+
+
+    <aside class="sidebar">
+
+        <div class="profile">
+
+            <img src="assets/profile.jpg" alt="amine">
+
+            <h1>Amine Ouanni</h1>
+
+            <span class="badge">
+                Cloud & DevOps Engineer
+            </span>
+
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="contact-item">
+
+            <i class="fa-regular fa-envelope"></i>
+
+            <div>
+                <small>EMAIL</small>
+                <p>amineouanni@email.com</p>
+            </div>
+
+        </div>
+
+        <div class="contact-item">
+
+            <i class="fa-solid fa-location-dot"></i>
+
+            <div>
+                <small>LOCATION</small>
+                <p>Morocco</p>
+            </div>
+
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="socials">
+
+            <a href="https://github.com/Ouanni-Amine">
+                <i class="fa-brands fa-github"></i>
+            </a>
+
+            <a href="https://www.linkedin.com/in/amine-ouanni/">
+                <i class="fa-brands fa-linkedin"></i>
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main">
+
+        <nav class="navbar">
+
+            <button class="nav-btn active"
+                    data-section="about">
+                About
+            </button>
+
+            <button class="nav-btn"
+                    data-section="resume">
+                Resume
+            </button>
+
+        </nav>
+
+        <!-- ABOUT -->
+
+        <section id="about" class="section active">
+
+            <h2>About Me</h2>
+
+            <div class="underline"></div>
+
+            <p>
+                Cloud & DevOps Engineer and student @ 1337-UM6P
+				with a strong background in cloud infrastructure deployment with a deep understanding of networks and systems architecture.
+            </p>
+
+            <br>
+
+            <h3>What I'm Doing</h3>
+
+            <div class="cards">
+
+                <div class="card">
+                    <h4>Linux Administration</h4>
+                    <p>
+                        System administration,
+                        troubleshooting and server management.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h4>Docker</h4>
+                    <p>
+                        Building and managing
+                        containerized applications.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h4>C/C++</h4>
+                    <p>
+						Building system tools,
+						network applications and
+						high performance software.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h4>Cloud & DevOps</h4>
+                    <p>
+                        automation and infrastructure management.
+						using AWS and Azure.
+                    </p>
+                </div>
+
+            </div>
+
+            <br>
+
+            <h3>Skills</h3>
+
+            <div class="skills">
+
+                <div class="skill">Linux</div>
+                <div class="skill">Docker</div>
+                <div class="skill">c/c++</div>
+                <div class="skill">Git</div>
+                <div class="skill">Bash</div>
+                <div class="skill">Networking</div>
+                <div class="skill">Cloud</div>
+
+            </div>
+
+        </section>
+
+        <!-- RESUME -->
+
+        <section id="resume" class="section">
+
+            <h2>Resume</h2>
+
+            <div class="underline"></div>
+
+			<div class="resume-actions">
+
+				<a href="assets/resume.pdf"
+				   download="amine ouanni.pdf"
+				   class="btn">
+
+					<i class="fa-solid fa-download"></i>
+					Download Resume
+
+				</a>
+
+			</div>
+
+            <div class="pdf-wrapper">
+
+                <iframe
+                    src="assets/resume.pdf"
+                    title="Resume PDF">
+                </iframe>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- MOBILE NAV -->
+
+<div class="mobile-nav">
+
+    <button class="nav-btn active"
+            data-section="about">
+        About
+    </button>
+
+    <button class="nav-btn"
+            data-section="resume">
+        Resume
+    </button>
+
+</div>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>

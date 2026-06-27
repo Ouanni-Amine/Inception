@@ -1,0 +1,161 @@
+volumes:
+  wordpress:
+    name: wordpress
+    driver: local
+    driver_opts:
+      device: /home/aouanni/data/WordPress
+      o: bind
+      type: none
+
+  mariadb:
+    name: mariadb
+    driver: local
+    driver_opts:
+      device: /home/aouanni/data/MariaDB
+      o: bind
+      type: none
+
+  netdata_proc:
+    name: netdata_proc
+    driver: local
+    driver_opts:
+      device: /proc
+      o: "bind,ro"
+      type: none
+
+  netdata_sys:
+    name: netdata_sys
+    driver: local
+    driver_opts:
+      device: /sys
+      o: "bind,ro"
+      type: none
+
+  docker_socket:
+    name: docker_socket
+    driver: local
+    driver_opts:
+      device: /var/run
+      o: "bind,ro"
+      type: none
+
+  netdata_cgroup:
+    name: netdata_cgroup
+    driver: local
+    driver_opts:
+      device: /sys/fs/cgroup
+      o: "bind,ro"
+      type: none
+
+networks:
+  myNetwork:
+    name: inception
+    driver: bridge
+
+services:
+  nginx:
+    container_name: nginx
+    build: ./requirements/nginx/
+    image: nginx:42
+    ports:
+      - "443:443"
+    volumes:
+      - wordpress:/var/www/html
+    networks:
+      - myNetwork
+    env_file:
+      - .env
+    restart: on-failure
+    depends_on:
+      - WordPress
+
+  WordPress:
+    container_name: WordPress
+    build: ./requirements/wordpress/
+    image: wordpress:42
+    volumes:
+      - wordpress:/var/www/html
+    networks:
+      - myNetwork
+    env_file:
+      - .env
+    restart: on-failure
+    depends_on:
+      MariaDB:
+        condition: service_healthy
+
+  MariaDB:
+    container_name: MariaDB
+    build: ./requirements/mariadb/
+    image: mariadb:42
+    volumes:
+      - mariadb:/var/lib/mysql
+    networks:
+      - myNetwork
+    env_file:
+      - .env
+    restart: on-failure
+    healthcheck:
+      test: ["CMD-SHELL", "mariadb-admin ping -h localhost -u root -p$$DB_ROOT_PWD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  redis:
+    container_name: redis
+    build: ./requirements/bonus/redis/
+    image: redis:42
+    networks:
+      - myNetwork
+    restart: on-failure
+    depends_on:
+      - WordPress
+
+  ftp:
+    container_name: ftp
+    build: ./requirements/bonus/ftp/
+    image: ftp:42
+    networks:
+      - myNetwork
+    restart: on-failure
+    env_file:
+      - .env
+    depends_on:
+      - WordPress
+    volumes:
+      - wordpress:/var/www/html
+    ports:
+      - "20-21:20-21"
+      - "21000-21010:21000-21010"
+
+  adminer:
+    container_name: adminer
+    build: ./requirements/bonus/adminer/
+    image: adminer:42
+    networks:
+      - myNetwork
+    restart: on-failure
+    depends_on:
+      - MariaDB
+
+  netdata:
+    container_name: netdata
+    build: ./requirements/bonus/netdata/
+    image: netdata:42
+    networks:
+      - myNetwork
+    restart: on-failure
+    volumes:
+      - netdata_proc:/host/proc
+      - netdata_sys:/host/sys
+      - docker_socket:/var/run
+      - netdata_cgroup:/host/sys/fs/cgroup
+
+  static_website:
+    container_name: static_website
+    build: ./requirements/bonus/static_website/
+    image: static_website:42
+    networks:
+      - myNetwork
+    restart: on-failure
